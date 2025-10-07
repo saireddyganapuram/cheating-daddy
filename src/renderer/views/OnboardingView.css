@@ -1,0 +1,89 @@
+.onboarding-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(88, 86, 214, 0.1));
+}
+
+.onboarding-content {
+    max-width: 500px;
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s;
+}
+
+.step-dot.active {
+    background: var(--accent-blue);
+    transform: scale(1.2);
+}
+
+.step-dot.completed {
+    background: rgba(0, 122, 255, 0.5);
+}
+
+.onboarding-content h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.onboarding-content p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.onboarding-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.skip-btn, .next-btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.skip-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-secondary);
+}
+
+.skip-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.next-btn {
+    background: var(--accent-blue);
+    border: none;
+    color: white;
+}
+
+.next-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}

@@ -16,14 +16,14 @@ let mainWindow = null;
 const randomNames = initializeRandomProcessNames();
 
 function createMainWindow() {
+    console.log('Creating main window...');
     mainWindow = createWindow(sendToRenderer, geminiSessionRef, randomNames);
+    console.log('Main window created:', mainWindow ? 'SUCCESS' : 'FAILED');
     return mainWindow;
 }
 
 app.whenReady().then(async () => {
-    // Apply anti-analysis measures with random delay
     await applyAntiAnalysisMeasures();
-
     createMainWindow();
     setupGeminiIpcHandlers(geminiSessionRef);
     setupGeneralIpcHandlers();

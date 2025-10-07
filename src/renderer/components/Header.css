@@ -1,0 +1,79 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-app-region: drag;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.timer {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--accent-blue);
+    padding: 4px 8px;
+    background: rgba(0, 122, 255, 0.1);
+    border-radius: 4px;
+}
+
+.status-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.click-through-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+    background: rgba(255, 149, 0, 0.2);
+    color: #ff9500;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.header-btn {
+    -webkit-app-region: no-drag;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.header-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.close-btn {
+    background: rgba(255, 59, 48, 0.2);
+    border-color: rgba(255, 59, 48, 0.3);
+}
+
+.close-btn:hover {
+    background: rgba(255, 59, 48, 0.4);
+}
+
+:root.compact-layout .header {
+    padding: 6px 12px;
+}
+
+:root.compact-layout .header-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+}

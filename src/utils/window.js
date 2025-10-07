@@ -38,10 +38,10 @@ function createWindow(sendToRenderer, geminiSessionRef, randomNames = null) {
         hasShadow: false,
         alwaysOnTop: true,
         skipTaskbar: true,
-        hiddenInMissionControl: true,
+        show: true,
         webPreferences: {
             nodeIntegration: true,
-            contextIsolation: false, // TODO: change to true
+            contextIsolation: false,
             backgroundThrottling: false,
             enableBlinkFeatures: 'GetDisplayMedia',
             webSecurity: true,
@@ -49,6 +49,8 @@ function createWindow(sendToRenderer, geminiSessionRef, randomNames = null) {
         },
         backgroundColor: '#00000000',
     });
+
+    // mainWindow.webContents.openDevTools(); // Disabled for production
 
     const { session, desktopCapturer } = require('electron');
     session.defaultSession.setDisplayMediaRequestHandler(
@@ -75,7 +77,18 @@ function createWindow(sendToRenderer, geminiSessionRef, randomNames = null) {
         mainWindow.setAlwaysOnTop(true, 'screen-saver', 1);
     }
 
-    mainWindow.loadFile(path.join(__dirname, '../index.html'));
+    // Load React build
+    const htmlPath = path.join(__dirname, '../../dist/index.html');
+    console.log('Loading HTML from:', htmlPath);
+    console.log('File exists:', fs.existsSync(htmlPath));
+    
+    mainWindow.loadFile(htmlPath).catch(err => {
+        console.error('Failed to load HTML:', err);
+    });
+    
+    mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+        console.error('Failed to load page:', errorCode, errorDescription);
+    });
 
     // Set window title to random name if provided
     if (randomNames && randomNames.windowTitle) {
@@ -85,8 +98,6 @@ function createWindow(sendToRenderer, geminiSessionRef, randomNames = null) {
 
     // Apply stealth measures
     applyStealthMeasures(mainWindow);
-
-    // Start periodic title randomization for additional stealth
     startTitleRandomization(mainWindow);
 
     // After window is created, check for layout preference and resize if needed

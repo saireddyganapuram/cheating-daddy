@@ -1,0 +1,79 @@
+:root {
+    --bg-dark: rgba(0, 0, 0, 0.9);
+    --bg-medium: rgba(0, 0, 0, 0.8);
+    --bg-light: rgba(0, 0, 0, 0.5);
+    --text-primary: #e5e5e7;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --accent-blue: #007aff;
+    --accent-hover: #0056b3;
+    --border-radius: 10px;
+    --spacing: 20px;
+}
+
+:root.compact-layout {
+    --border-radius: 4px;
+    --spacing: 10px;
+}
+
+.window-container {
+    height: 100vh;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.main-content {
+    flex: 1;
+    padding: var(--spacing);
+    overflow-y: auto;
+    margin-top: 10px;
+    border-radius: var(--border-radius);
+    background: var(--bg-medium);
+}
+
+.main-content.with-border {
+    border: 1px solid var(--border-color);
+}
+
+.main-content.assistant-view {
+    padding: 10px;
+    border: none;
+}
+
+.main-content.onboarding-view {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.view-container {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+    height: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
